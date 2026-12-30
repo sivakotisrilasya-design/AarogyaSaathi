@@ -105,6 +105,10 @@ The emergency alert feature is currently a demonstration. It does not send real 
 **Team Members:**
 - Sivakoti Srilasya
 - Vada Baby Bhavani
+## Team Code Buddies
+
+- **Sivakoti Srilasya** – [GitHub Profile](https://github.com/sivakotisrilasya-design)
+- **Vada Baby Bhavani** – [GitHub Profile](https://github.com/BabyBhavanivada-08)
 
 ## ❤️ Our Vision
 
