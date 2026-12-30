@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AarogyaSaathi | Your Health, Our Care</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">♥ AarogyaSaathi</div>
+    <p>Your Health, Our Care</p>
+</header>
+
+<nav class="navbar">
+    <a href="#home">Home</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+</nav>
+
+<main>
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="tag">ELDERCARE SUPPORT SYSTEM</span>
+            <h1>Welcome to AarogyaSaathi!</h1>
+            <h2>Your health, our care.</h2>
+            <p>
+                A simple and friendly health support companion
+                to help older adults manage daily routines
+                and stay connected with family.
+            </p>
+            <a href="#dashboard" class="primary-link">Explore Dashboard</a>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section">
+        <h2>📊 Family Dashboard</h2>
+        <p class="section-subtitle">
+            Overview of your health and family activities.
+        </p>
+
+        <div class="dashboard-container">
+
+            <div class="dashboard-card">
+                <div class="card-icon">👨‍👩‍👧</div>
+                <h3>Family Members</h3>
+                <h2 id="familyCount">0</h2>
+                <p>Total Members</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">💊</div>
+                <h3>Medicine Reminders</h3>
+                <h2 id="medicineCount">0</h2>
+                <p>Saved Reminders</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">🏥</div>
+                <h3>Health Check-ups</h3>
+                <h2 id="checkupCount">0</h2>
+                <p>Saved Appointments</p>
+            </div>
+
+        </div>
+
+        <button onclick="loadDashboard()" class="primary-btn">
+            Refresh Dashboard
+        </button>
+
+        <p id="dashboardStatus" class="status"></p>
+
+        <div id="familyNotifications"></div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+        <h2>Our Services</h2>
+        <p class="section-subtitle">
+            Simple services for everyday care.
+        </p>
+
+        <div class="services-container">
+
+            <div class="service-card">
+                <div class="service-icon">💊</div>
+                <h3>Medicine Reminder</h3>
+                <p>Save your medicine schedule.</p>
+                <button onclick="openMedicineForm()">
+                    Set Reminder
+                </button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏥</div>
+                <h3>Health Check-up</h3>
+                <p>Manage your appointments.</p>
+                <button onclick="openCheckupForm()">
+                    Book Check-up
+                </button>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">👨‍👩‍👧</div>
+                <h3>My Family</h3>
+                <p>Save your family contact details.</p>
+                <button onclick="openFamilyForm()">
+                    View Family
+                </button>
+            </div>
+
+            <div class="service-card emergency-card">
+                <div class="service-icon">🆘</div>
+                <h3>Emergency Help</h3>
+                <p>Prepare an emergency alert demo.</p>
+                <button onclick="openEmergencyForm()">
+                    Get Help
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MEDICINE FORM -->
+    <section id="medicineForm" class="form-section">
+        <h2>💊 Medicine Reminder</h2>
+        <p>Enter your medicine schedule.</p>
+
+        <form id="medicineFormData">
+            <label>Medicine Name</label>
+            <input type="text" id="medicineName"
+                   placeholder="Enter medicine name" required>
+
+            <label>Date</label>
+            <input type="date" id="medicineDate" required>
+
+            <label>Time</label>
+            <input type="time" id="medicineTime" required>
+
+            <button type="submit">Save Reminder</button>
+            <button type="button" class="secondary-btn"
+                    onclick="hideAllForms()">Close</button>
+        </form>
+
+        <h3>Saved Medicine Reminders</h3>
+        <div id="reminderList" class="data-list"></div>
+    </section>
+
+    <!-- CHECKUP FORM -->
+    <section id="checkupForm" class="form-section">
+        <h2>🏥 Health Check-up</h2>
+        <p>Save your health appointment details.</p>
+
+        <form id="checkupFormData">
+            <label>Appointment Name</label>
+            <input type="text" id="checkupName"
+                   placeholder="Enter appointment name" required>
+
+            <label>Doctor Name</label>
+            <input type="text" id="doctorName"
+                   placeholder="Enter doctor name" required>
+
+            <label>Date</label>
+            <input type="date" id="checkupDate" required>
+
+            <label>Time</label>
+            <input type="time" id="checkupTime" required>
+
+            <button type="submit">Save Appointment</button>
+            <button type="button" class="secondary-btn"
+                    onclick="hideAllForms()">Close</button>
+        </form>
+
+        <h3>Saved Appointments</h3>
+        <div id="checkupList" class="data-list"></div>
+    </section>
+
+    <!-- FAMILY FORM -->
+    <section id="familyForm" class="form-section">
+        <h2>👨‍👩‍👧 My Family</h2>
+        <p>Add your trusted family members.</p>
+
+        <form id="familyFormData">
+            <label>Member Name</label>
+            <input type="text" id="memberName"
+                   placeholder="Enter member name" required>
+
+            <label>Relationship</label>
+            <input type="text" id="relationship"
+                   placeholder="Example: Sister, Son, Daughter" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="memberPhone"
+                   placeholder="Enter phone number" required>
+
+            <button type="submit">Save Family Member</button>
+            <button type="button" class="secondary-btn"
+                    onclick="hideAllForms()">Close</button>
+        </form>
+
+        <h3>Saved Family Members</h3>
+        <div id="familyList" class="data-list"></div>
+    </section>
+
+    <!-- EMERGENCY FORM -->
+    <section id="emergencyForm" class="form-section">
+        <h2>🆘 Emergency Help</h2>
+
+        <div class="emergency-box">
+            <h3>Emergency Assistance</h3>
+            <p>
+                If you need assistance, prepare an emergency
+                alert demo for your saved family contacts.
+            </p>
+
+            <button onclick="sendEmergencyAlert()"
+                    class="emergency-btn">
+                SEND EMERGENCY ALERT
+            </button>
+
+            <button onclick="cancelEmergency()"
+                    class="secondary-btn">
+                Cancel
+            </button>
+
+            <p id="emergencyStatus"></p>
+        </div>
+
+        <h3>Family Contacts</h3>
+        <div id="emergencyFamilyList" class="data-list"></div>
+
+        <p class="demo-note">
+            Note: This prototype prepares a local demo notification.
+            It does not send real SMS messages or phone calls.
+        </p>
+
+        <button onclick="hideAllForms()" class="secondary-btn">
+            Close
+        </button>
+    </section>
+
+    <!-- VOICE ASSISTANCE -->
+    <section id="voiceAssistant" class="voice-assistant">
+        <h2>🔊 Voice Assistance</h2>
+        <p>
+            Listen to simple instructions in your preferred language.
+        </p>
+
+        <label for="voiceLanguage">Choose Language:</label>
+
+        <select id="voiceLanguage">
+            <option value="en-IN">English</option>
+            <option value="te-IN">తెలుగు (Telugu)</option>
+        </select>
+
+        <div class="voice-buttons">
+            <button onclick="speakWelcome()">🔊 Speak Welcome</button>
+            <button onclick="speakMedicineHelp()">💊 Medicine Help</button>
+            <button onclick="speakCheckupHelp()">🏥 Check-up Help</button>
+            <button onclick="speakFamilyHelp()">👨‍👩‍👧 Family Help</button>
+            <button onclick="speakEmergencyHelp()">🚨 Emergency Help</button>
+            <button onclick="stopVoice()" class="stop-voice">
+                ⏹ Stop Voice
+            </button>
+        </div>
+
+        <p id="voiceStatus">
+            Voice assistance is ready.
+        </p>
+
+        <p class="voice-note">
+            Voice availability depends on your browser
+            and installed language voices.
+        </p>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section about-section">
+        <h2>About AarogyaSaathi</h2>
+        <p>
+            AarogyaSaathi is an ElderCare project designed to
+            support elderly people through medicine reminders,
+            health check-up management, family contacts and
+            emergency assistance features.
+        </p>
+        <p>
+            Our goal is to make everyday health support
+            simple, accessible and family-friendly.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <h3>♥ AarogyaSaathi</h3>
+    <p>Your Health, Our Care</p>
+    <p>© 2026 AarogyaSaathi | Care with Love</p>
+    <p>Team Code Buddies</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
