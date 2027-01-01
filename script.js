@@ -1,6 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5000";
-
+const API_URL = "https://aarogyasaathi-jwdk.onrender.com";
 const NOTIFICATION_KEY = "aarogyaDemoNotifications";
 
 // ======================================
