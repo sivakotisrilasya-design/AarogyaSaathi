@@ -21,11 +21,8 @@ DATABASE = os.path.join(BASE_DIR, "aarogya.db")
 # =====================================
 
 def get_db_connection():
-
     connection = sqlite3.connect(DATABASE)
-
     connection.row_factory = sqlite3.Row
-
     return connection
 
 
@@ -36,10 +33,8 @@ def get_db_connection():
 def create_database():
 
     connection = get_db_connection()
-
     cursor = connection.cursor()
 
-    # Family Members Table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS family_members (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -49,7 +44,6 @@ def create_database():
         )
     """)
 
-    # Medicine Reminders Table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS medicine_reminders (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -59,7 +53,6 @@ def create_database():
         )
     """)
 
-    # Health Check-up Table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS checkup_appointments (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -71,7 +64,6 @@ def create_database():
     """)
 
     connection.commit()
-
     connection.close()
 
     print("Database and tables created successfully!")
@@ -91,7 +83,7 @@ def home():
 
 
 # =====================================
-# HEALTH CHECK ROUTE
+# HEALTH CHECK
 # =====================================
 
 @app.route("/health")
@@ -150,7 +142,6 @@ def add_family():
     """, (name, relationship, phone))
 
     connection.commit()
-
     member_id = cursor.lastrowid
 
     connection.close()
@@ -180,7 +171,6 @@ def delete_family(member_id):
     deleted = cursor.rowcount
 
     connection.commit()
-
     connection.close()
 
     if deleted == 0:
@@ -240,7 +230,6 @@ def add_medicine():
     """, (name, date, time))
 
     connection.commit()
-
     medicine_id = cursor.lastrowid
 
     connection.close()
@@ -270,7 +259,6 @@ def delete_medicine(medicine_id):
     deleted = cursor.rowcount
 
     connection.commit()
-
     connection.close()
 
     if deleted == 0:
@@ -331,7 +319,6 @@ def add_checkup():
     """, (name, doctor, date, time))
 
     connection.commit()
-
     appointment_id = cursor.lastrowid
 
     connection.close()
@@ -361,7 +348,6 @@ def delete_checkup(appointment_id):
     deleted = cursor.rowcount
 
     connection.commit()
-
     connection.close()
 
     if deleted == 0:
@@ -378,15 +364,14 @@ def delete_checkup(appointment_id):
 # START BACKEND SERVER
 # =====================================
 
+create_database()
+
 if __name__ == "__main__":
 
-    create_database()
-
     print("AarogyaSaathi Backend Started!")
-    print("Server URL: http://127.0.0.1:5000")
 
     app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=True
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
     )
